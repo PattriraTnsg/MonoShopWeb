@@ -15,20 +15,18 @@ dotenv.config()
 const app = express()
 const port = process.env.PORT || 3000
 
-// ถ้าใช้ cookie ข้ามโดเมน (Vercel <-> Render) แนะนำให้ trust proxy
+
 app.set('trust proxy', 1)
 
-// ✅ กำหนด origin ที่อนุญาต
 const allowedOrigins = [
   'http://localhost:5173',
   'http://127.0.0.1:5173',
-  'https://monoshopy3.vercel.app',   // 👈 แก้เป็นโดเมนจริงจาก Vercel
+  'https://monoshopweb.vercel.app',  
 ]
 
 // ใช้ฟังก์ชันเช็ค origin
 app.use(cors({
   origin: function(origin, callback) {
-    // กรณี request จาก tools บางอย่างที่ไม่ส่ง origin (เช่น curl, Postman)
     if (!origin) return callback(null, true)
     if (allowedOrigins.includes(origin)) {
       return callback(null, true)
